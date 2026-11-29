@@ -59,5 +59,25 @@ namespace FaceRecognition.Properties {
                 resourceCulture = value;
             }
         }
+        
+        /// <summary>
+        ///   Looks up a localized resource of type System.Byte[].
+        /// </summary>
+        internal static byte[] haarcascade_frontalface_alt {
+            get {
+                object obj = ResourceManager.GetObject("haarcascade_frontalface_alt", resourceCulture);
+                return ((byte[])(obj));
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized resource of type System.Byte[].
+        /// </summary>
+        internal static byte[] trainingData {
+            get {
+                object obj = ResourceManager.GetObject("trainingData", resourceCulture);
+                return ((byte[])(obj));
+            }
+        }
     }
 }
