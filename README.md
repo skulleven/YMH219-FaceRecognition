@@ -7,7 +7,7 @@ OpenCVSharp kullanarak yüz tanıma uygulaması. Webcam veya dosya üzerinden al
 # Kurulum
 1. **Projeyi klonlayın veya proje dizinine gidin:**
    ```powershell
-   git clone <repo-url>
+   git clone https://github.com/skulleven/YMH219-FaceRecognition.git
    cd FaceRecognition
    ```
 
