@@ -20,7 +20,7 @@ OpenCVSharp kullanarak yüz tanıma uygulaması. Webcam veya dosya üzerinden al
    ```powershell
    dotnet run
    ```
-   Alternatif olarak `SpeachApp.slnx` dosyasını Visual Studio ile açıp uygulamayı başlatabilirsiniz.
+   Alternatif olarak `FaceRecognition.slnx` dosyasını Visual Studio ile açıp uygulamayı başlatabilirsiniz.
 
 # Temel Özellikler
 - Webcam üzerinden gerçek zamanlı yüz tespiti
@@ -28,6 +28,8 @@ OpenCVSharp kullanarak yüz tanıma uygulaması. Webcam veya dosya üzerinden al
 - Yüz tanıma ve isimleme
 
 # Ekran Görüntüleri
+<img width="840" height="543" alt="Ekran görüntüsü 2026-11-30 000110" src="https://github.com/user-attachments/assets/74425afb-bddd-4d31-b467-33bb0b17ce76" />
+<img width="846" height="546" alt="Ekran görüntüsü 2026-11-30 000100" src="https://github.com/user-attachments/assets/f367a6d0-22ff-4b7b-959e-f6b17ad2b609" />
 
 # Ekstra Notlar
 Test edilen veri seti büyük olmadığından karanlık ortamlarda algılamakta zorlanıyor.
