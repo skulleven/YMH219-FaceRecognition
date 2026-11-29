@@ -1,13 +1,12 @@
 using OpenCvSharp;
 using OpenCvSharp.Extensions;
 using OpenCvSharp.Face;
+using System.IO;
 
 namespace FaceRecognition
 {
     public partial class Form1 : Form
     {
-        private const string CascadeFileName = "haarcascade_frontalface_alt.xml";
-        private const string DefaultModelFileName = "trainingData.yml";
         private const double ConfidenceThreshold = 70.0;
 
         private VideoCapture? _capture;
@@ -31,28 +30,37 @@ namespace FaceRecognition
 
         private void Form1_Load(object? sender, EventArgs e)
         {
-            string cascadePath = Path.Combine(AppContext.BaseDirectory, CascadeFileName);
-            if (!File.Exists(cascadePath))
+            try
             {
-                lblStatus.Text = "Status : Cascade missing";
-                MessageBox.Show($"Face cascade file not found:\n{cascadePath}", "Error",
+                string cascadePath = WriteResourceToTempFile(
+                    Properties.Resources.haarcascade_frontalface_alt,
+                    "haarcascade_frontalface_alt.xml");
+                _faceCascade = new CascadeClassifier(cascadePath);
+            }
+            catch (Exception ex)
+            {
+                lblStatus.Text = "Status : Cascade load failed";
+                MessageBox.Show($"Could not load face cascade from resources:\n{ex.Message}", "Error",
                     MessageBoxButtons.OK, MessageBoxIcon.Error);
                 return;
             }
 
-            _faceCascade = new CascadeClassifier(cascadePath);
             _recognizer = LBPHFaceRecognizer.Create();
             _frame = new Mat();
 
-            string modelPath = Path.Combine(AppContext.BaseDirectory, DefaultModelFileName);
-            if (File.Exists(modelPath))
-            {
-                LoadModel(modelPath);
-            }
-            else
-            {
-                lblStatus.Text = "Status : No model loaded";
-            }
+            string modelPath = WriteResourceToTempFile(
+                Properties.Resources.trainingData,
+                "trainingData.yml");
+            LoadModel(modelPath);
+        }
+
+        private static string WriteResourceToTempFile(byte[] resourceBytes, string fileName)
+        {
+            string tempDir = Path.Combine(Path.GetTempPath(), "FaceRecognition");
+            Directory.CreateDirectory(tempDir);
+            string filePath = Path.Combine(tempDir, fileName);
+            File.WriteAllBytes(filePath, resourceBytes);
+            return filePath;
         }
 
         private void LoadModel(string modelPath)
